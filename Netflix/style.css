@@ -1,0 +1,121 @@
+/* Estilos inspirados na Netflix */
+
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+main {
+  text-align: center;
+  max-width: 1200px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.75rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+#toggle-mode {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: transparent;
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 1000;
+  transition: color 0.3s ease;
+}
+
+#toggle-mode::before {
+  content: "🌙";
+}
+
+body.light-mode #toggle-mode::before {
+  content: "☀️";
+}
+
+body.light-mode #toggle-mode {
+  color: #000;
+}
+
+#toggle-mode:hover {
+  opacity: 0.8;
+}
+
+.profiles {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.profile:hover {
+  transform: scale(1.1);
+}
+
+.profile img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 3px solid transparent;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.profile:hover img {
+  border-color: #fff;
+  transform: scale(1.05);
+}
+
+.profile p {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+  .profile img {
+    width: 120px;
+    height: 120px;
+  }
+  .profiles {
+    gap: 1rem;
+  }
+}
+
+/* Light Mode */
+body.light-mode {
+  background-color: #fff;
+  color: #000;
+}
+
+body.light-mode .profile:hover img {
+  border-color: #000;
+}
